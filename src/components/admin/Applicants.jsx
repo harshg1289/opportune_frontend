@@ -25,7 +25,7 @@ const Applicants = () => {
     useEffect(() => {
         const fetchApplicants = async () => {
             try {
-                const res = await axios.get(`http://localhost:8000/api/v1/application/${id}/applicants`, {
+                const res = await axios.get(`https://opportune-backend-byharsh.onrender.com/api/v1/application/${id}/applicants`, {
                     withCredentials: true
                 });
                 if (res.data.success) {
@@ -45,7 +45,7 @@ const Applicants = () => {
     // Handle resume viewing for recruiters
     const viewApplicantResume = (applicantUserId, applicantName) => {
         if (applicantUserId) {
-            const viewUrl = `http://localhost:8000/api/v1/user/resume/view/${applicantUserId}`;
+            const viewUrl = `https://opportune-backend-byharsh.onrender.com/api/v1/user/resume/view/${applicantUserId}`;
             window.open(viewUrl, '_blank', 'noopener,noreferrer');
         } else {
             toast.error(`Unable to view ${applicantName}'s resume`);
@@ -55,7 +55,7 @@ const Applicants = () => {
     // Handle resume download for recruiters
     const downloadApplicantResume = (applicantUserId, applicantName) => {
         if (applicantUserId) {
-            const downloadUrl = `http://localhost:8000/api/v1/user/resume/view/${applicantUserId}?download=true`;
+            const downloadUrl = `https://opportune-backend-byharsh.onrender.com/api/v1/user/resume/view/${applicantUserId}?download=true`;
             
             const link = document.createElement('a');
             link.href = downloadUrl;
@@ -74,7 +74,7 @@ const Applicants = () => {
     const updateStatus = async (applicationId, status) => {
         try {
             const res = await axios.post(
-                `http://localhost:8000/api/v1/application/status/${applicationId}/update`,
+                `https://opportune-backend-byharsh.onrender.com/api/v1/application/status/${applicationId}/update`,
                 { status },
                 { withCredentials: true }
             );

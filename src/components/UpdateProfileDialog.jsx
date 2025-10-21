@@ -40,7 +40,7 @@ export function UpdateProfileDialog({ open, setOpen }) {
     // Handle resume viewing through backend proxy
     const handleResumeView = () => {
         if (authUser?._id) {
-            const viewUrl = `http://localhost:8000/api/v1/user/resume/view/${authUser._id}`;
+            const viewUrl = `https://opportune-backend-byharsh.onrender.com/api/v1/user/resume/view/${authUser._id}`;
             window.open(viewUrl, '_blank', 'noopener,noreferrer');
         } else {
             toast.error('Unable to view resume');
@@ -50,7 +50,7 @@ export function UpdateProfileDialog({ open, setOpen }) {
     // Handle resume download through backend proxy
     const handleResumeDownload = () => {
         if (authUser?._id) {
-            const downloadUrl = `http://localhost:8000/api/v1/user/resume/view/${authUser._id}?download=true`;
+            const downloadUrl = `https://opportune-backend-byharsh.onrender.com/api/v1/user/resume/view/${authUser._id}?download=true`;
             
             const link = document.createElement('a');
             link.href = downloadUrl;
@@ -83,7 +83,7 @@ export function UpdateProfileDialog({ open, setOpen }) {
         try {
             dispatch(setLoading(true));
             
-            const res = await axios.put("http://localhost:8000/api/v1/user/profile/update", formData, {
+            const res = await axios.put("https://opportune-backend-byharsh.onrender.com/api/v1/user/profile/update", formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data'
                 },

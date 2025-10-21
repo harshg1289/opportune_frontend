@@ -11,7 +11,7 @@ const useGetAllJobs = () => {
         const fetchJobs = async () => {
             try {
                 // Don't require authentication for public job listings
-                const res = await axios.get(`http://localhost:8000/api/v1/job/all?keyword=${searchText || ''}`, {
+                const res = await axios.get(`https://opportune-backend-byharsh.onrender.com/api/v1/job/all?keyword=${searchText || ''}`, {
                     withCredentials: true, // Still send credentials if available
                     validateStatus: (status) => status < 500 // Accept 4xx errors
                 })
